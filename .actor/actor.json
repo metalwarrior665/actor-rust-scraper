@@ -2,5 +2,6 @@
 	"actorSpecification": 1,
 	"name": "crawler",
 	"version": "0.0",
-	"buildTag": "latest"
+	"buildTag": "latest",
+	"output": "./output_schema.json"
 }
