@@ -1,0 +1,13 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Rust Scraper output",
+    "description": "Scraped data from the provided start URLs, stored in the default dataset. The item shape is defined entirely by the `extract` input.",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "One item per successfully fetched URL from the `urls` input (URLs that fail after `max_request_retries` produce no item). Each item is a flat JSON object whose keys are exactly the `field_name` values from the `extract` input config; there are no other fields (the page URL is NOT included unless you extract it). Each value is a string: for `extract_type.type` = `Text`, the concatenated, trimmed text of the first element matching `selector`; for `Attribute`, the value of the attribute named in `extract_type.content` on that first element. If no element matches the selector, the value is `null`. Items are pushed in buffered batches (`push_data_size`), so their order does not follow the input URL order.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}
